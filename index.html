@@ -399,7 +399,9 @@ details p{animation:fadeSwap .4s var(--ease)}summary::after{transition:transform
  .req .btn{min-height:46px}
  .switch button{min-height:38px;padding-block:8px}
 }
-@media(max-width:1180px){.menu-btn{display:grid;place-items:center;margin-left:4px}.navcta{margin-left:auto}}
+@media(max-width:1180px){.menu-btn{display:grid;place-items:center;margin-left:10px;flex:none}.navcta{margin-left:auto}}
+@media(max-width:600px){.menu-btn{margin-left:auto}}
+.menu-btn i{font-size:22px;line-height:1}.menu-btn:hover{background:var(--line)}
 </style>
 </head>
 <body data-mode="corp">
@@ -423,7 +425,7 @@ details p{animation:fadeSwap .4s var(--ease)}summary::after{transition:transform
     <a class="nl" href="https://app.travelocar.com/driver/">Attach Your Car</a>
   </div>
   <div class="navcta"><a class="btn b-sec" href="#book"><i class="ph ph-car-simple"></i> Book a ride</a><a class="btn b-pri" href="#inquiry" data-go="corp">Corporate inquiry</a></div>
-  <button class="menu-btn" aria-label="Menu"><i class="ph ph-list"></i></button>
+  <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"><i class="ph ph-list"></i></button>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
@@ -673,7 +675,9 @@ document.querySelectorAll('input[type=date]').forEach(i=>i.value=`${d.getFullYea
 document.querySelectorAll('[data-form]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();f.closest('.req').classList.add('sent')}));
 document.querySelector('.video').addEventListener('click',e=>{const h=e.currentTarget.querySelector('h3');h.textContent='Video goes here in the final build'});
 const vid=document.querySelector('.bk-vid');if(vid){const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!rm){const vo=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){vid.play().catch(()=>{})}else vid.pause()}),{threshold:.25});vo.observe(vid)}}
-const nav=document.querySelector('nav.top');document.querySelector('.menu-btn').addEventListener('click',()=>nav.classList.toggle('open'));nav.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+const nav=document.querySelector('nav.top'),mbtn=document.querySelector('.menu-btn');
+const setMenu=o=>{nav.classList.toggle('open',o);mbtn.setAttribute('aria-expanded',o);mbtn.setAttribute('aria-label',o?'Close menu':'Open menu');mbtn.querySelector('i').className='ph '+(o?'ph-x':'ph-list')};
+mbtn.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));nav.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
 const dds=[...document.querySelectorAll('.dd')];
 dds.forEach(d=>d.querySelector('.nl').addEventListener('click',e=>{const o=!d.classList.contains('open');dds.forEach(x=>{x.classList.remove('open');x.querySelector('.nl').setAttribute('aria-expanded','false')});if(o){d.classList.add('open');e.currentTarget.setAttribute('aria-expanded','true')}}));
 document.addEventListener('click',e=>{if(!e.target.closest('.dd'))dds.forEach(x=>x.classList.remove('open'))});
