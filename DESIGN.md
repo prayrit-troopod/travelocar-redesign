@@ -32,4 +32,5 @@ spacing: 4px base; section padding 32-36px phone, 40-76px desktop; page gutter c
 - Tap targets at least 44px on touch. Nothing below 13px except the 6-tab bottom bar labels (11.5px, a deliberate exception so all six tabs fit).
 - Icons: Phosphor only (regular; fill for stars/ticks). No hand-drawn SVG icons, no emoji.
 - Photography: real-looking cars and chauffeurs; blank or crop any visible brand or number plate.
+- Nested corners stay concentric: an inner radius plus the padding around it equals the outer radius (phone booking card: 10 + 14 = 24).
 - Light theme only.

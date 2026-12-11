@@ -643,6 +643,20 @@ details summary{min-height:44px;align-items:center}
  #book .btns{flex-wrap:nowrap!important;gap:8px!important}#book .btns .btn{flex:1;padding:12px 10px;font-size:14.5px;white-space:nowrap}
 }
 .tag{font-size:13px}.menu-btn{border-radius:var(--r-md)}
+
+/* booking card on phones: concentric corners (outer 24 = inner 10 + padding 14), one 10px gap rhythm */
+@media(max-width:600px){
+ .hx-bk{padding:14px 12px 18px}
+ .bk{padding:14px;border-radius:24px}
+ .bk-tabs{gap:8px;margin-bottom:10px}
+ .bk-tabs button{height:44px;border-radius:10px;font-size:13.5px;gap:6px;padding:0 6px;min-width:0}
+ .bk-tabs button i{font-size:17px;flex:none}
+ .bk-row{gap:10px}
+ .bk-f{height:48px;border-radius:10px;padding:0 14px}
+ .bk-go{height:50px;border-radius:10px}
+ .cs-host .cs-pop,.dp-pop{border-radius:16px}
+}
+@media(max-width:370px){.bk-tabs button i{display:none}}
 </style>
 </head>
 <body data-mode="corp">
