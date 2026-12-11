@@ -586,6 +586,63 @@ a.sol{text-decoration:none;color:var(--ink)}
  .faq2 h2{margin-bottom:6px}
  #about .story>img{display:none}
 }
+
+/* ================= refinement pass: one system (after the Uber DESIGN.md rules) =================
+   Radii: 12 controls · 16 cards · 20 floating panels · pill for chips/CTAs.  Shadows: 3 levels.
+   Type: 13 caption · 14 small · 16 body · 17 lead · 18 card title · h2 28→44 · h1 hero.  Targets ≥44px on touch. */
+:root{--r-md:12px;--r-lg:16px;--r-xl:20px;
+ --e1:0 1px 2px rgba(15,36,54,.06),0 2px 8px rgba(15,36,54,.05);
+ --e2:0 6px 18px rgba(15,36,54,.10),0 1px 3px rgba(15,36,54,.06);
+ --e3:0 24px 56px -18px rgba(15,36,54,.34),0 0 0 1px rgba(15,36,54,.05)}
+/* radii */
+.field,.bk-f,.bk-tabs button,.bk-go,.req .btn,.cs-search,.badge,.stepper .n,.kpis div,.cs-opt,.dp-grid button,.ddm a,.chip,.dp-nav{border-radius:var(--r-md)}
+.card,.sol,.fl,.q,.score,.stepper li,.report,.cs-pop,.ddm,.heroimg,.story>img,.person img,.video,.stats{border-radius:var(--r-lg)}
+.bk,.cta{border-radius:var(--r-xl)}
+/* elevation: flat cards with a hairline, lift on hover, floating panels on level 3 */
+.sol,.fl,.q,.stepper li,.badge,.cert{box-shadow:inset 0 0 0 1px var(--line)}
+.fl{box-shadow:none}
+.sol:hover,.fl:hover,.q:hover{transform:translateY(-4px);box-shadow:var(--e2)}
+.bk,.cs-pop,.ddm{box-shadow:var(--e3)}
+.chip{box-shadow:var(--e2)}
+.req,.ci-form{box-shadow:var(--e2)}
+/* type scale */
+h2{font-size:clamp(28px,3.1vw,44px);line-height:1.08;letter-spacing:-.015em}
+.hx h1{letter-spacing:-.03em}
+.sol h3,.fl b{font-size:18px}
+.lead{font-size:17px;line-height:1.5}
+.note,.fn,.tags span,.stepper small,.cs-cap,.dp-week span,.kpis span,.stats span,.bar,.trip small,.report small,.score .note,.legal,.who span,.person span,.fl span,.mini-steps li,.chip2,.badge,.trust{font-size:13px}
+.note{color:var(--mute)}
+.chip2,.badge{font-size:14px}
+.q p{letter-spacing:-.01em}
+.eyebrow{margin-bottom:14px}
+.head{margin-bottom:clamp(16px,2.4vw,28px)}
+/* rhythm: identical gaps inside text blocks */
+.chips{margin-top:18px}.mini-steps{margin-top:18px}.ci .trust{margin-top:18px}
+/* targets */
+details summary{min-height:44px;align-items:center}
+.dp-nav{width:40px;height:40px}.dp-quick button{height:40px}
+.cities a{min-height:40px;display:inline-flex;align-items:center}
+/* calmer motion on cards (one purposeful lift, no zoom wobble) */
+.sol:hover img{transform:scale(1.03)}.fl:hover img{transform:scale(1.03)}
+@media(max-width:600px){
+ .lead{font-size:15.5px}
+ h2{font-size:26px}
+ .band{padding:32px 16px 36px}
+ .bk-tabs button{height:44px}
+ .dp-nav{width:44px;height:44px}.dp-quick button{height:44px}
+ .cities a{min-height:44px}
+ .appbar a,.appbar button{font-size:11.5px}
+ footer a{padding:7px 0}
+ .sol h3,.fl b{font-size:17px}
+ .hx-media{border-radius:var(--r-lg)}
+ .appbar a,.appbar button{border-radius:var(--r-md)}
+ .dp-quick button{font-size:13px}
+ .stepper{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .stepper li{flex-direction:column;align-items:center;text-align:center;gap:6px;padding:12px 6px}
+ .stepper li small{display:none}.stepper .n{margin:0}.stepper b{font-size:13.5px;line-height:1.25}
+ #book .btns{flex-wrap:nowrap!important;gap:8px!important}#book .btns .btn{flex:1;padding:12px 10px;font-size:14.5px;white-space:nowrap}
+}
+.tag{font-size:13px}.menu-btn{border-radius:var(--r-md)}
 </style>
 </head>
 <body data-mode="corp">
