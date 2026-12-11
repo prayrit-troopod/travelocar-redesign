@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <meta name="robots" content="noindex, nofollow">
 <title>TravelOCar redesign concept</title>
-<meta name="claude:search" content="A homepage redesign concept for an Indian cab and corporate car rental company. Visitors switch between a corporate inquiry journey and an app-like ride booking form, then see client logos, certifications, company history, the team, testimonials, fleet and FAQs. Light warm-white theme with deep midnight-blue bands and the logo's amber as a sparing accent, animated on scroll, with a looping booking-flow video inside the phone mock-up; placeholder photography throughout.">
+<meta name="claude:search" content="A homepage redesign concept for an Indian chauffeur-driven cab and corporate car rental company. Visitors pick local, airport or outstation trips in a booking bar over a full-width car photo, browse the fleet (sedan, SUV, MPV), and companies can request a proposal. Light warm-white theme with midnight blue and the logo&#39;s amber accent, animated on scroll; placeholder photography throughout.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -402,48 +402,175 @@ details p{animation:fadeSwap .4s var(--ease)}summary::after{transition:transform
 @media(max-width:1180px){.menu-btn{display:grid;place-items:center;margin-left:10px;flex:none}.navcta{margin-left:auto}}
 @media(max-width:600px){.menu-btn{margin-left:auto}}
 .menu-btn i{font-size:22px;line-height:1}.menu-btn:hover{background:var(--line)}
+
+/* ================= mock-up redesign: header, ride-first hero, booking bar, fleet ================= */
+nav.top{padding-block:14px}
+.logo{height:clamp(28px,2.4vw,36px)}
+.links{margin-right:22px;margin-left:auto;gap:clamp(18px,2.6vw,44px);font-size:16.5px}
+.links .nl{color:var(--ink);font-weight:500}
+.nl-x{display:none}
+.navcta .btn{min-height:48px;padding:12px 24px;font-size:16px}
+.navcta .btn i{font-size:20px}
+@media(max-width:1180px){nav.top.open .nl-x{display:flex}.navcta{margin-left:auto}}
+.menu-btn{background:none!important;width:44px;height:44px;border-radius:10px}.menu-btn i{font-size:28px}
+.eyebrow{font-size:0!important;line-height:0;width:44px;height:5px;border-radius:3px;background:var(--amber)!important;margin-bottom:18px;gap:0;color:transparent}
+.eyebrow i{display:none}
+/* hero */
+.hx{position:relative;overflow:hidden;background:var(--bg);padding-top:clamp(56px,11vh,130px)}
+.hx-media{position:absolute;top:0;right:0;bottom:84px;left:30%;overflow:hidden}
+.hx-copy,.hx-bk{padding-inline:var(--gx);max-width:calc(1680px + 2*var(--gx));box-sizing:border-box}
+.hx-media img{width:100%;height:100%;object-fit:cover;object-position:62% 72%;animation:kb 2.4s var(--ease) both}
+.hx-media::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,var(--bg) 0%,var(--bg) 6%,rgba(247,245,241,.88) 16%,rgba(247,245,241,.5) 30%,rgba(247,245,241,0) 50%)}
+.hx-copy{position:relative;z-index:2;padding-bottom:clamp(56px,10vh,120px)}
+.hx h1{font-size:clamp(40px,4.6vw,80px);line-height:1.02;letter-spacing:-.025em;max-width:9.4em;font-weight:800}
+.hx .lead{max-width:30ch;margin-top:clamp(14px,2vh,24px);font-size:clamp(16px,1.25vw,19px);line-height:1.5;color:var(--ink2,#16324A)}
+.hx-copy>*{animation:rise .8s var(--ease) both}.hx .lead{animation-delay:.12s}
+.hx-bk{position:relative;z-index:3;padding-bottom:10px}
+.bk{max-width:1060px;background:rgba(255,255,255,.97);border-radius:20px;padding:16px;box-shadow:0 26px 60px -22px rgba(15,36,54,.38),0 0 0 1px rgba(15,36,54,.05);animation:rise .9s var(--ease) .25s both}
+.bk-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.bk-tabs button{display:flex;align-items:center;justify-content:center;gap:10px;height:52px;border:0;border-radius:12px;background:#EFEDE8;color:var(--ink);font:600 17px Inter,sans-serif;cursor:pointer;transition:background .25s,color .25s,transform .2s}
+.bk-tabs button:hover{background:#E6E3DC}.bk-tabs button:active{transform:scale(.98)}
+.bk-tabs button i{font-size:22px}
+.bk-tabs button[aria-selected=true]{background:var(--night);color:#fff}
+.bk-row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(170px,.62fr);gap:14px}
+.bk-f{position:relative;display:flex;align-items:center;gap:12px;height:56px;padding:0 16px;border:1.5px solid var(--line);border-radius:12px;background:#fff;transition:border-color .2s,box-shadow .2s}
+.bk-f:focus-within{border-color:var(--amber);box-shadow:0 0 0 3px rgba(244,172,58,.2)}
+.bk-f>i{font-size:22px;color:var(--ink);flex:none}
+.bk-f select,.bk-f input{flex:1;min-width:0;height:100%;border:0;background:none;outline:none;appearance:none;-webkit-appearance:none;font:500 16px Inter,sans-serif;color:var(--ink);cursor:pointer}
+.bk-f select:invalid,.bk-f input::placeholder{color:#55606b}
+.bk-f .bk-c{font-size:18px;pointer-events:none}
+.bk-f input[type=date]::-webkit-calendar-picker-indicator{opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.bk-go{height:56px;border-radius:12px;font-size:17px;font-weight:600;justify-content:center;gap:12px}
+.bk-go i{font-size:20px;transition:transform .25s var(--ease)}.bk-go:hover i{transform:translateX(4px)}
+.bk-msg{margin:10px 4px 0;font-size:14px;color:var(--body)}.bk-msg:empty{display:none}
+.bk.shake{animation:bkshake .4s}
+@keyframes bkshake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+/* fleet */
+.fleet .head{margin-bottom:clamp(20px,3vw,32px)}
+.fl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,26px)}
+.fl{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--ink);background:linear-gradient(180deg,#F2F0EC 0%,#E7E4DE 100%);border-radius:18px;padding:clamp(16px,2vw,28px) 20px clamp(16px,1.6vw,22px);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.fl-img{width:100%;aspect-ratio:16/8.5;display:grid;place-items:center}
+.fl-img img{max-width:86%;max-height:100%;object-fit:contain;mix-blend-mode:multiply;transition:transform .7s var(--ease)}
+.fl b{font:700 clamp(19px,1.6vw,24px) "Plus Jakarta Sans",sans-serif;margin-top:12px}
+.fl span{font-size:14px;color:var(--body);margin-top:2px}
+.fl:hover{transform:translateY(-6px);box-shadow:var(--sh2)}.fl:hover img{transform:scale(1.05) translateX(6px)}
+/* corporate inquiry */
+.corp-inq{background:#EFECE6}
+.ci{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,88px);align-items:center}
+.ci .lead{max-width:48ch}
+.ci-form{margin:0;max-width:none;padding:22px}
+@media(max-width:860px){.ci{grid-template-columns:1fr}.hx-media{left:0}.hx-media::before{background:linear-gradient(90deg,var(--bg) 0%,rgba(247,245,241,.8) 30%,rgba(247,245,241,.2) 70%)}}
+@media(max-width:1000px) and (min-width:601px){.bk-row{grid-template-columns:1fr 1fr}.bk-go{grid-column:1/-1}.hx-media{bottom:130px}}
+/* phone */
+@media(max-width:600px){
+ nav.top{padding-block:10px}
+ .hx{display:flex;flex-direction:column;padding-top:14px}
+ .hx-copy{order:1;padding-bottom:0}
+ .hx-media{order:2;position:relative;inset:auto;margin:14px 12px 0;border-radius:18px;overflow:hidden;aspect-ratio:16/9}
+ .hx-media::before{display:none}
+ .hx-bk{order:3;padding:12px 12px 16px}
+ .hx h1{font-size:32px;line-height:1.04;max-width:none}
+ .hx .lead{font-size:14.5px;margin-top:10px;max-width:none}
+ .bk{padding:12px;border-radius:16px;box-shadow:0 14px 34px -16px rgba(15,36,54,.35),0 0 0 1px rgba(15,36,54,.06)}
+ .bk-tabs{gap:6px;margin-bottom:10px}.bk-tabs button{height:40px;font-size:13px;gap:6px;border-radius:10px}.bk-tabs button i{font-size:17px}
+ .bk-row{grid-template-columns:1fr;gap:8px}
+ .bk-f{height:46px;border-radius:10px;padding:0 12px}.bk-f>i{font-size:19px}.bk-f select,.bk-f input{font-size:15px}
+ .bk-go{height:48px;border-radius:12px;font-size:16px}
+ .fl-grid{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;margin-inline:-16px;padding:4px 16px 12px;gap:12px;scrollbar-width:none}
+ .fl-grid::-webkit-scrollbar{display:none}
+ .fl-grid>*{flex:0 0 88%;scroll-snap-align:start}
+ .fl:hover{transform:none}
+ .ci-form{padding:12px}
+}
 </style>
 </head>
 <body data-mode="corp">
 <div class="prog" aria-hidden="true"></div>
 
-<div class="util"><div class="wrap">
-  <span><i class="ph ph-headset"></i> 24/7 travel desk · +91 75061 26704</span>
-  <span><i class="ph ph-receipt"></i> GST invoices and monthly billing for companies</span>
-  <span><i class="ph ph-envelope-simple"></i> Inquiry@amsons.co.in</span>
-</div></div>
-
 <nav class="top" aria-label="Main"><div class="wrap">
   <a href="#top" aria-label="TravelOCar home"><img class="logo" src="img/logo.png" alt="TravelOCar"></a>
   <div class="links">
-    <a class="nl on" href="#top">Home</a>
-    <div class="dd"><button class="nl" type="button" aria-expanded="false" aria-haspopup="true">Corporate Car Rental <i class="ph ph-caret-down"></i></button><div class="ddm" data-title="Corporate car rental"><a href="https://www.travelocar.com/corporate-car-rental-services"><i class="ph ph-buildings"></i><span>Corporate car rental<small>Overview for companies</small></span></a><a href="https://www.travelocar.com/corporate-car-rental-services-in-mumbai"><i class="ph ph-map-pin"></i><span>Corporate car rental in Mumbai</span></a><a href="https://www.travelocar.com/corporate-car-rental-services-in-delhi"><i class="ph ph-map-pin"></i><span>Corporate car rental in Delhi</span></a><a href="https://www.travelocar.com/corporate-car-rental-services-in-pune"><i class="ph ph-map-pin"></i><span>Corporate car rental in Pune</span></a><a href="https://www.travelocar.com/corporate-car-rental-services-in-chennai"><i class="ph ph-map-pin"></i><span>Corporate car rental in Chennai</span></a><a href="https://www.travelocar.com/corporate-car-rental-services-in-bangalore"><i class="ph ph-map-pin"></i><span>Corporate car rental in Bangalore</span></a></div></div>
+    <a class="nl nl-x" href="#top">Home</a>
+    <a class="nl" href="#fleet">Fleet</a>
     <div class="dd"><button class="nl" type="button" aria-expanded="false" aria-haspopup="true">Services <i class="ph ph-caret-down"></i></button><div class="ddm" data-title="Services"><a href="https://www.travelocar.com/car-rental-services-india"><i class="ph ph-car-simple"></i><span>Car rental services<small>With driver, local and full-day</small></span></a><a href="https://www.travelocar.com/outstation-services-india"><i class="ph ph-road-horizon"></i><span>Outstation services<small>One-way and round trips</small></span></a><a href="https://www.travelocar.com/airport-transfer-services-india"><i class="ph ph-airplane-tilt"></i><span>Airport transfer services<small>Flight-tracked pickups</small></span></a><a href="https://www.travelocar.com/employee-transportation-services-india"><i class="ph ph-users-three"></i><span>Employee transportation<small>Shift routes for offices</small></span></a></div></div>
-    <a class="nl" href="#about">About Us</a>
-    <a class="nl" href="#faq">Contact Us</a>
-    <a class="nl" href="https://www.travelocar.com/blog">Blog</a>
-    <a class="nl" href="https://app.travelocar.com/driver/">Attach Your Car</a>
+    <div class="dd"><button class="nl" type="button" aria-expanded="false" aria-haspopup="true">Corporate <i class="ph ph-caret-down"></i></button><div class="ddm" data-title="Corporate car rental"><a href="https://www.travelocar.com/corporate-car-rental-services"><i class="ph ph-buildings"></i><span>Corporate car rental<small>Overview for companies</small></span></a><a href="https://www.travelocar.com/corporate-car-rental-services-in-mumbai"><i class="ph ph-map-pin"></i><span>Corporate car rental in Mumbai</span></a><a href="https://www.travelocar.com/corporate-car-rental-services-in-delhi"><i class="ph ph-map-pin"></i><span>Corporate car rental in Delhi</span></a><a href="https://www.travelocar.com/corporate-car-rental-services-in-pune"><i class="ph ph-map-pin"></i><span>Corporate car rental in Pune</span></a><a href="https://www.travelocar.com/corporate-car-rental-services-in-chennai"><i class="ph ph-map-pin"></i><span>Corporate car rental in Chennai</span></a><a href="https://www.travelocar.com/corporate-car-rental-services-in-bangalore"><i class="ph ph-map-pin"></i><span>Corporate car rental in Bangalore</span></a></div></div>
+    <a class="nl nl-x" href="#about">About Us</a>
+    <a class="nl nl-x" href="#faq">Contact Us</a>
+    <a class="nl nl-x" href="https://www.travelocar.com/blog">Blog</a>
+    <a class="nl nl-x" href="https://app.travelocar.com/driver/">Attach Your Car</a>
   </div>
-  <div class="navcta"><a class="btn b-sec" href="#book"><i class="ph ph-car-simple"></i> Book a ride</a><a class="btn b-pri" href="#inquiry" data-go="corp">Corporate inquiry</a></div>
+  <div class="navcta"><a class="btn b-pri" href="#top"><i class="ph ph-car-simple"></i> Book a ride</a></div>
   <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"><i class="ph ph-list"></i></button>
 </div></nav>
 
-<header class="hero" id="top"><div class="wrap">
-  <div>
-    <div class="switch" role="tablist" aria-label="Who are you booking for">
-      <button role="tab" aria-selected="true" data-mode="corp"><i class="ph ph-buildings"></i> For companies</button>
-      <button role="tab" aria-selected="false" data-mode="b2c"><i class="ph ph-user"></i> For personal travel</button>
-    </div>
-    <div class="only-corp">
-      <h1>Ground transport your company can rely on, in 123+ Indian cities</h1>
-      <p class="lead">Employee commute, executive chauffeurs and airport transfers on one account, with verified drivers, a dedicated travel desk and GST-ready monthly billing.</p>
-    </div>
-    <div class="only-b2c">
-      <h1>Book a clean, verified cab in under a minute</h1>
-      <p class="lead">Airport, local and outstation rides with fixed quotes, professional drivers and WhatsApp updates from pickup to drop.</p>
-    </div>
+<header class="hx" id="top">
+  <div class="hx-media"><img src="img/hero-sedan.jpg" alt="Black chauffeur-driven sedan waiting under warm evening lights"></div>
+  <div class="wrap hx-copy">
+    <h1>Choose your chauffeur&#8209;driven cab</h1>
+    <p class="lead">Chauffeur-driven cab hire in India for personal trips and corporate travel. Comfortable, reliable and professional service across cities.</p>
+  </div>
+  <div class="wrap hx-bk">
+    <form class="bk" id="bk" novalidate>
+      <div class="bk-tabs" role="tablist" aria-label="Trip type">
+        <button type="button" role="tab" aria-selected="true"><i class="ph ph-car-simple"></i>Local</button>
+        <button type="button" role="tab" aria-selected="false"><i class="ph ph-airplane-tilt"></i>Airport</button>
+        <button type="button" role="tab" aria-selected="false"><i class="ph ph-map-pin"></i>Outstation</button>
+      </div>
+      <div class="bk-row">
+        <label class="bk-f"><i class="ph ph-map-pin"></i><select aria-label="Pickup location" required><option value="">Pickup location</option><option>Mumbai</option><option>Delhi NCR</option><option>Bengaluru</option><option>Pune</option><option>Hyderabad</option><option>Chennai</option><option>Goa</option><option>Jaipur</option><option>Ahmedabad</option></select><i class="ph ph-caret-down bk-c"></i></label>
+        <label class="bk-f"><i class="ph ph-calendar-blank"></i><input class="bk-date" type="text" placeholder="Travel date" aria-label="Travel date" onfocus="this.type='date'"><i class="ph ph-caret-down bk-c"></i></label>
+        <button class="btn b-amb bk-go" type="submit">Find a cab <i class="ph ph-arrow-right"></i></button>
+      </div>
+      <p class="bk-msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</header>
 
-    <div class="card req only-corp" id="inquiry">
+<section class="logos" aria-label="Clients"><div class="wrap">
+  <p>Trusted by travel and admin teams at <span class="note">(placeholder logos)</span></p>
+  <div class="mq"><div class="track"><span class="lg" style="letter-spacing:.18em;font-weight:700;font-size:15px;text-transform:uppercase">Northvale</span>
+  <span class="lg" style="font-family:Georgia,serif;font-weight:700;letter-spacing:0">Meridian Pharma</span>
+  <span class="lg" style="font-style:italic;font-weight:800">Apex Infra</span>
+  <span class="lg" style="font-family:Georgia,serif;font-variant:small-caps;font-weight:600;letter-spacing:.04em">Kestrel Bank</span>
+  <span class="lg" style="font-family:Inter,sans-serif;font-weight:600;letter-spacing:-.04em;text-transform:lowercase">Orbit Tech</span>
+  <span class="lg" style="font-family:Georgia,serif;font-style:italic;font-weight:400">Saffron Hotels</span></div></div>
+</div></section>
+
+
+<section class="band fleet" id="fleet"><div class="wrap">
+  <div class="head rv"><div><div class="eyebrow">Our fleet</div><h2>Explore the fleet</h2><p class="lead" style="margin-top:12px;max-width:none">A range of well-maintained, chauffeur-driven vehicles for every kind of trip — personal or corporate.</p></div></div>
+  <div class="fl-grid">
+    <a class="fl rv" href="#top"><div class="fl-img"><img src="img/fleet-sedan.jpg" alt="Black sedan"></div><b>Sedan</b><span>Up to 4 passengers</span></a>
+    <a class="fl rv" href="#top"><div class="fl-img"><img src="img/fleet-suv.jpg" alt="Black SUV"></div><b>SUV</b><span>Up to 6 passengers</span></a>
+    <a class="fl rv" href="#top"><div class="fl-img"><img src="img/fleet-mpv.jpg" alt="Silver MPV"></div><b>MPV</b><span>Up to 7 passengers</span></a>
+  </div>
+</div></section>
+
+<section class="band" id="business"><div class="wrap">
+  <div class="head rv">
+    <div><div class="eyebrow">Corporate car rental</div><h2>One partner for every trip your people take</h2></div>
+    <a class="btn b-sec" href="#inquiry" data-go="corp">Talk to our corporate team <i class="ph ph-arrow-right"></i></a>
+  </div>
+  <div class="grid4">
+    <article class="card sol rv"><img src="img/exec-work.jpg" alt="Executive working on a tablet in the back seat"><div><h3>Executive chauffeur</h3><p>Premium sedans with trained, discreet chauffeurs for leadership, clients and board days.</p><a href="#inquiry" data-go="corp">Explore <i class="ph ph-arrow-right"></i></a></div></article>
+    <article class="card sol rv"><img src="img/fleet.jpg" alt="Row of white MPVs ready for employee transport"><div><h3>Employee transport</h3><p>Shift-based routes for offices, plants and business parks, with tracking and safety escorts.</p><a href="#inquiry" data-go="corp">Explore <i class="ph ph-arrow-right"></i></a></div></article>
+    <article class="card sol rv"><img src="img/airport.jpg" alt="Traveller walking to a waiting car at the airport"><div><h3>Airport transfers</h3><p>Flight-tracked pickups with name boards, luggage help and free waiting for delays.</p><a href="#inquiry" data-go="corp">Explore <i class="ph ph-arrow-right"></i></a></div></article>
+    <article class="card sol rv"><img src="img/door.jpg" alt="Chauffeur greeting guests at a hotel entrance"><div><h3>Events and offsites</h3><p>Fleet coordination for conferences, weddings and offsites, from 5 cars to 200.</p><a href="#inquiry" data-go="corp">Explore <i class="ph ph-arrow-right"></i></a></div></article>
+  </div>
+</div></section>
+
+<section class="band corp-inq" id="inquiry"><div class="wrap ci">
+  <div class="rv">
+    <div class="eyebrow">For companies</div>
+    <h2>Ground transport your company can rely on</h2>
+    <p class="lead" style="margin-top:14px">Employee commute, executive chauffeurs and airport transfers on one account, with verified drivers, a dedicated travel desk and GST-ready monthly billing.</p>
+    <div class="trust">
+      <span><i class="ph-fill ph-shield-check"></i> Police-verified drivers</span>
+      <span><i class="ph-fill ph-star"></i> 4.8 average rating</span>
+      <span><i class="ph-fill ph-receipt"></i> GST invoices</span>
+    </div>
+  </div>
+  <div class="card req ci-form rv r">
       <form data-form>
         <div class="row2">
           <label class="field"><i class="ph ph-user"></i><input required placeholder="Your name" autocomplete="name"></label>
@@ -462,60 +589,6 @@ details p{animation:fadeSwap .4s var(--ease)}summary::after{transition:transform
       </form>
       <div class="done"><i class="ph-fill ph-check-circle"></i><h3 style="margin:8px 0 6px">Request received</h3><p class="muted">Concept demo: in the live site this goes to the sales desk and CRM.</p></div>
     </div>
-
-    <div class="card req only-b2c">
-      <form data-form>
-        <div class="tabs" role="group" aria-label="Ride type">
-          <button type="button" aria-pressed="true"><i class="ph ph-airplane-tilt"></i> Airport</button>
-          <button type="button" aria-pressed="false"><i class="ph ph-buildings"></i> Local</button>
-          <button type="button" aria-pressed="false"><i class="ph ph-road-horizon"></i> Outstation</button>
-          <button type="button" aria-pressed="false"><i class="ph ph-camera"></i> Sightseeing</button>
-        </div>
-        <label class="field"><i class="ph-fill ph-circle pin" style="font-size:14px"></i><input required placeholder="Pickup location"></label>
-        <label class="field"><i class="ph-fill ph-map-pin pin"></i><input required placeholder="Drop location"></label>
-        <div class="row2">
-          <label class="field"><i class="ph ph-calendar-blank"></i><input type="date" aria-label="Date"></label>
-          <label class="field"><i class="ph ph-clock"></i><input type="time" value="09:00" aria-label="Time"></label>
-        </div>
-        <button class="btn b-pri" type="submit">See fares <i class="ph ph-arrow-right"></i></button>
-      </form>
-      <div class="done"><i class="ph-fill ph-check-circle"></i><h3 style="margin:8px 0 6px">Fares on the way</h3><p class="muted">Concept demo: the live site shows vehicle options and fixed quotes here.</p></div>
-    </div>
-
-    <div class="trust">
-      <span><i class="ph-fill ph-shield-check"></i> Police-verified drivers</span>
-      <span><i class="ph-fill ph-star"></i> 4.8 average rating</span>
-      <span><i class="ph-fill ph-receipt"></i> GST invoices</span>
-    </div>
-  </div>
-  <div class="heroimg">
-    <img src="img/hero.jpg" alt="Chauffeur holding the rear door of a black sedan for a business traveller">
-    <div class="chip c1" data-fl><i class="ph-fill ph-map-pin"></i><div><b>123+</b>cities across India</div></div>
-    <div class="chip c2" data-fl><i class="ph-fill ph-headset"></i><div><b>24/7</b>live travel desk</div></div>
-  </div>
-</div></header>
-
-<section class="logos" aria-label="Clients"><div class="wrap">
-  <p>Trusted by travel and admin teams at <span class="note">(placeholder logos)</span></p>
-  <div class="mq"><div class="track"><span class="lg" style="letter-spacing:.18em;font-weight:700;font-size:15px;text-transform:uppercase">Northvale</span>
-  <span class="lg" style="font-family:Georgia,serif;font-weight:700;letter-spacing:0">Meridian Pharma</span>
-  <span class="lg" style="font-style:italic;font-weight:800">Apex Infra</span>
-  <span class="lg" style="font-family:Georgia,serif;font-variant:small-caps;font-weight:600;letter-spacing:.04em">Kestrel Bank</span>
-  <span class="lg" style="font-family:Inter,sans-serif;font-weight:600;letter-spacing:-.04em;text-transform:lowercase">Orbit Tech</span>
-  <span class="lg" style="font-family:Georgia,serif;font-style:italic;font-weight:400">Saffron Hotels</span></div></div>
-</div></section>
-
-<section class="band" id="business"><div class="wrap">
-  <div class="head rv">
-    <div><div class="eyebrow">Corporate car rental</div><h2>One partner for every trip your people take</h2></div>
-    <a class="btn b-sec" href="#inquiry" data-go="corp">Talk to our corporate team <i class="ph ph-arrow-right"></i></a>
-  </div>
-  <div class="grid4">
-    <article class="card sol rv"><img src="img/exec-work.jpg" alt="Executive working on a tablet in the back seat"><div><h3>Executive chauffeur</h3><p>Premium sedans with trained, discreet chauffeurs for leadership, clients and board days.</p><a href="#inquiry" data-go="corp">Explore <i class="ph ph-arrow-right"></i></a></div></article>
-    <article class="card sol rv"><img src="img/fleet.jpg" alt="Row of white MPVs ready for employee transport"><div><h3>Employee transport</h3><p>Shift-based routes for offices, plants and business parks, with tracking and safety escorts.</p><a href="#inquiry" data-go="corp">Explore <i class="ph ph-arrow-right"></i></a></div></article>
-    <article class="card sol rv"><img src="img/airport.jpg" alt="Traveller walking to a waiting car at the airport"><div><h3>Airport transfers</h3><p>Flight-tracked pickups with name boards, luggage help and free waiting for delays.</p><a href="#inquiry" data-go="corp">Explore <i class="ph ph-arrow-right"></i></a></div></article>
-    <article class="card sol rv"><img src="img/door.jpg" alt="Chauffeur greeting guests at a hotel entrance"><div><h3>Events and offsites</h3><p>Fleet coordination for conferences, weddings and offsites, from 5 cars to 200.</p><a href="#inquiry" data-go="corp">Explore <i class="ph ph-arrow-right"></i></a></div></article>
-  </div>
 </div></section>
 
 <section class="band dk"><div class="wrap dkgrid">
@@ -613,7 +686,7 @@ details p{animation:fadeSwap .4s var(--ease)}summary::after{transition:transform
     <h3 style="margin-top:40px">Popular cities</h3>
     <div class="cities"><a href="#top">Mumbai</a><a href="#top">Delhi NCR</a><a href="#top">Bengaluru</a><a href="#top">Pune</a><a href="#top">Chennai</a><a href="#top">Hyderabad</a><a href="#top">Goa</a><a href="#top">Jaipur</a><a href="#top">Ahmedabad</a><a href="#top">+114 more</a></div>
   </div>
-  <div class="phone rv s" id="fleet" aria-label="Phone booking preview">
+  <div class="phone rv s" aria-label="Phone booking preview">
     <div class="screen"><video class="bk-vid" src="media/travelocar-booking.mp4" poster="media/poster.jpg" muted loop playsinline preload="metadata" aria-label="Animated booking flow: route drawn on the map, Innova Crysta selected, pickup confirmed and driver on the way"></video></div>
   </div>
 </div></section>
@@ -717,6 +790,13 @@ const tlUpdate=()=>{if(!tlw)return;const r=tlw.getBoundingClientRect();tlH=r.hei
 addEventListener('resize',tlUpdate);
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{onScroll();tlUpdate()})}},{passive:true});onScroll();tlUpdate();
 }
+
+{const bk=document.getElementById('bk');if(bk){const tb=[...bk.querySelectorAll('.bk-tabs button')],sel=bk.querySelector('select'),dt=bk.querySelector('.bk-date'),msg=bk.querySelector('.bk-msg');
+ tb.forEach(b=>b.addEventListener('click',()=>tb.forEach(x=>x.setAttribute('aria-selected',x===b))));
+ dt.addEventListener('blur',()=>{if(!dt.value)dt.type='text'});
+ bk.addEventListener('submit',e=>{e.preventDefault();if(!sel.value){msg.textContent='Choose a pickup city to see cabs.';bk.classList.remove('shake');void bk.offsetWidth;bk.classList.add('shake');sel.focus();return}
+  const kind=tb.find(b=>b.getAttribute('aria-selected')==='true').textContent.trim();const d=dt.value?new Date(dt.value+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'any date';
+  msg.textContent=`${kind} cabs from ${sel.value} on ${d}: pick a car below. (Concept demo: the live site shows fixed fares here.)`;document.getElementById('fleet').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});}}
 </script>
 </body>
 </html>
