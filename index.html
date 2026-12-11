@@ -510,6 +510,29 @@ nav.top{padding-block:14px}
 .cs-opt[aria-selected=true]>i:first-child{color:var(--amber-ink)}
 .cs-none{padding:14px 12px;font-size:14px;color:var(--body)}
 @media(prefers-reduced-motion:reduce){.cs-pop{transition:none}}
+
+/* ---------- styled date picker ---------- */
+.dp-pop{min-width:300px;padding:12px}
+.dp-quick{display:flex;gap:6px;margin-bottom:10px}
+.dp-quick button{flex:1;min-width:0;white-space:nowrap;height:36px;border:0;border-radius:999px;background:var(--soft);color:var(--ink);font:600 13px Inter,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.dp-quick button:hover{background:#E6E3DC}.dp-quick button.on{background:var(--night);color:#fff}
+.dp-head{display:flex;align-items:center;justify-content:space-between;margin:2px 0 8px}
+.dp-title{font:700 16px "Plus Jakarta Sans",sans-serif;color:var(--ink)}
+.dp-nav{width:36px;height:36px;border:0;border-radius:50%;background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer;font-size:18px;transition:background .2s}
+.dp-nav:hover{background:var(--soft)}.dp-nav:disabled{opacity:.3;cursor:default;background:none}
+.dp-week,.dp-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}
+.dp-week span{font-size:12px;font-weight:600;color:var(--mute);padding:4px 0}
+.dp-grid button{height:40px;border:0;border-radius:10px;background:none;color:var(--ink);font:500 14.5px Inter,sans-serif;cursor:pointer;position:relative;transition:background .15s,color .15s}
+.dp-grid button:hover:not(:disabled){background:var(--soft)}
+.dp-grid button:disabled{color:#c3c8cd;cursor:default}
+.dp-grid button.today{font-weight:700}
+.dp-grid button.today::after{content:"";position:absolute;left:50%;bottom:6px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--amber)}
+.dp-grid button.wk:not(:disabled){color:var(--amber-ink)}
+.dp-grid button[aria-selected=true]{background:var(--night)!important;color:#fff!important;font-weight:700}
+.dp-grid button[aria-selected=true]::after{background:var(--amber)}
+.dp-grid button:focus-visible{outline:2px solid var(--amber);outline-offset:1px}
+.dp-grid .pad{height:40px}
+@media(max-width:600px){.dp-pop{min-width:0}.dp-quick button{font-size:12px;padding:0 6px}.dp-grid button,.dp-grid .pad{height:38px}}
 </style>
 </head>
 <body data-mode="corp">
@@ -546,7 +569,14 @@ nav.top{padding-block:14px}
       </div>
       <div class="bk-row">
         <label class="bk-f"><i class="ph ph-map-pin"></i><select aria-label="Pickup location" required><option value="">Pickup location</option><option>Mumbai</option><option>Delhi NCR</option><option>Bengaluru</option><option>Pune</option><option>Hyderabad</option><option>Chennai</option><option>Goa</option><option>Jaipur</option><option>Ahmedabad</option></select><i class="ph ph-caret-down bk-c"></i></label>
-        <label class="bk-f"><i class="ph ph-calendar-blank"></i><input class="bk-date" type="text" placeholder="Travel date" aria-label="Travel date" onfocus="this.type='date'"><i class="ph ph-caret-down bk-c"></i></label>
+        <div class="bk-f cs-host dp-host"><i class="ph ph-calendar-blank"></i><input class="bk-date" type="hidden" name="date"><button type="button" class="cs-btn ph-empty dp-btn" aria-haspopup="dialog" aria-expanded="false" aria-label="Travel date"><span>Travel date</span></button><i class="ph ph-caret-down bk-c"></i>
+          <div class="cs-pop dp-pop" role="dialog" aria-label="Choose travel date">
+            <div class="dp-quick"><button type="button" data-q="0">Today</button><button type="button" data-q="1">Tomorrow</button><button type="button" data-q="sat">This weekend</button></div>
+            <div class="dp-head"><button type="button" class="dp-nav" data-m="-1" aria-label="Previous month"><i class="ph ph-caret-left"></i></button><b class="dp-title" aria-live="polite"></b><button type="button" class="dp-nav" data-m="1" aria-label="Next month"><i class="ph ph-caret-right"></i></button></div>
+            <div class="dp-week" aria-hidden="true"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
+            <div class="dp-grid" role="grid"></div>
+          </div>
+        </div>
         <button class="btn b-amb bk-go" type="submit">Find a cab <i class="ph ph-arrow-right"></i></button>
       </div>
       <p class="bk-msg" role="status" aria-live="polite"></p>
@@ -821,7 +851,7 @@ addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{on
 
 {const bk=document.getElementById('bk');if(bk){const tb=[...bk.querySelectorAll('.bk-tabs button')],sel=bk.querySelector('select'),dt=bk.querySelector('.bk-date'),msg=bk.querySelector('.bk-msg');
  tb.forEach(b=>b.addEventListener('click',()=>tb.forEach(x=>x.setAttribute('aria-selected',x===b))));
- dt.addEventListener('blur',()=>{if(!dt.value)dt.type='text'});
+ 
  bk.addEventListener('submit',e=>{e.preventDefault();if(!sel.value){msg.textContent='Choose a pickup city to see cabs.';bk.classList.remove('shake');void bk.offsetWidth;bk.classList.add('shake');(sel.__csFocus||(()=>sel.focus()))();return}
   const kind=tb.find(b=>b.getAttribute('aria-selected')==='true').textContent.trim();const d=dt.value?new Date(dt.value+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'any date';
   msg.textContent=`${kind} cabs from ${sel.value} on ${d}: pick a car below. (Concept demo: the live site shows fixed fares here.)`;document.getElementById('fleet').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});}}
@@ -870,6 +900,42 @@ document.querySelectorAll('.bk-f select,.field select').forEach(sel=>{
 });
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.cs-host'))all.forEach(f=>f(false))});
 }
+
+{// styled date picker for the booking bar
+const host=document.querySelector('.dp-host');if(host){
+ const inp=host.querySelector('.bk-date'),btn=host.querySelector('.dp-btn'),pop=host.querySelector('.dp-pop'),grid=host.querySelector('.dp-grid'),title=host.querySelector('.dp-title'),navs=host.querySelectorAll('.dp-nav'),quick=[...host.querySelectorAll('.dp-quick button')];
+ const pad=n=>String(n).padStart(2,'0'),iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+ const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate()),max=new Date(today.getFullYear(),today.getMonth()+6,today.getDate());
+ const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+ const sat=(()=>{const k=(6-today.getDay()+7)%7;return add(today,k)})();
+ let view=new Date(today.getFullYear(),today.getMonth(),1),sel=null,focusD=today;
+ const fmt=d=>d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
+ const render=()=>{title.textContent=view.toLocaleDateString('en-IN',{month:'long',year:'numeric'});
+  navs[0].disabled=view<=new Date(today.getFullYear(),today.getMonth(),1);navs[1].disabled=view>=new Date(max.getFullYear(),max.getMonth(),1);
+  const first=(view.getDay()+6)%7,days=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();let h='';
+  for(let k=0;k<first;k++)h+='<span class="pad"></span>';
+  for(let d=1;d<=days;d++){const dt=new Date(view.getFullYear(),view.getMonth(),d),v=iso(dt),off=dt<today||dt>max,wk=dt.getDay()===0||dt.getDay()===6;
+   h+=`<button type="button" role="gridcell" data-d="${v}" tabindex="${iso(focusD)===v?0:-1}" class="${v===iso(today)?'today ':''}${wk?'wk':''}" aria-selected="${sel&&iso(sel)===v}" aria-label="${dt.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})}${v===iso(today)?', today':''}"${off?' disabled':''}>${d}</button>`}
+  grid.innerHTML=h;quick.forEach(q=>{const t=q.dataset.q==='sat'?sat:add(today,+q.dataset.q);q.classList.toggle('on',!!sel&&iso(sel)===iso(t))})};
+ const focusDay=()=>{const b=grid.querySelector(`[data-d="${iso(focusD)}"]`);if(b)b.focus({preventScroll:true})};
+ const setFocus=d=>{if(d<today)d=today;if(d>max)d=max;focusD=d;if(d.getMonth()!==view.getMonth()||d.getFullYear()!==view.getFullYear())view=new Date(d.getFullYear(),d.getMonth(),1);render();focusDay()};
+ const choose=d=>{sel=d;inp.value=iso(d);btn.querySelector('span').textContent=fmt(d);btn.classList.remove('ph-empty');close(true)};
+ const open=()=>{document.querySelectorAll('.cs-host.open').forEach(h=>h!==host&&h.classList.remove('open'));const r=host.getBoundingClientRect();host.classList.toggle('up',innerHeight-r.bottom<420&&r.top>420);focusD=sel||today;view=new Date(focusD.getFullYear(),focusD.getMonth(),1);render();host.classList.add('open');btn.setAttribute('aria-expanded','true');if(!matchMedia('(pointer: coarse)').matches)focusDay()};
+ const close=f=>{if(!host.classList.contains('open'))return;host.classList.remove('open');btn.setAttribute('aria-expanded','false');if(f)btn.focus({preventScroll:true})};
+ host.addEventListener('click',e=>{if(e.target.closest('.dp-pop')){const d=e.target.closest('[data-d]');if(d&&!d.disabled){const [y,m,dd]=d.dataset.d.split('-').map(Number);choose(new Date(y,m-1,dd))}
+   const n=e.target.closest('.dp-nav');if(n&&!n.disabled){view=new Date(view.getFullYear(),view.getMonth()+ +n.dataset.m,1);focusD=new Date(view);if(focusD<today)focusD=today;render()}
+   const q=e.target.closest('[data-q]');if(q)choose(q.dataset.q==='sat'?sat:add(today,+q.dataset.q));return}
+  host.classList.contains('open')?close(true):open()});
+ btn.addEventListener('keydown',e=>{if(['ArrowDown','Enter',' '].includes(e.key)&&!host.classList.contains('open')){e.preventDefault();open();focusDay()}});
+ grid.addEventListener('keydown',e=>{const m={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];
+  if(m){e.preventDefault();setFocus(add(focusD,m))}
+  else if(e.key==='PageUp'||e.key==='PageDown'){e.preventDefault();setFocus(new Date(focusD.getFullYear(),focusD.getMonth()+(e.key==='PageUp'?-1:1),focusD.getDate()))}
+  else if(e.key==='Home'){e.preventDefault();setFocus(add(focusD,-((focusD.getDay()+6)%7)))}
+  else if(e.key==='End'){e.preventDefault();setFocus(add(focusD,6-((focusD.getDay()+6)%7)))}});
+ pop.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close(true)}});
+ document.addEventListener('pointerdown',e=>{if(!host.contains(e.target))close(false)});
+ host.addEventListener('focusout',e=>{if(e.relatedTarget&&!host.contains(e.relatedTarget))close(false)});
+}}
 </script>
 </body>
 </html>
