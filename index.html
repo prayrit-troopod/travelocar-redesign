@@ -657,6 +657,31 @@ details summary{min-height:44px;align-items:center}
  .cs-host .cs-pop,.dp-pop{border-radius:16px}
 }
 @media(max-width:370px){.bk-tabs button i{display:none}}
+
+/* ---------- declutter pass 2 ---------- */
+.lg-lbl{font-size:13px;font-weight:600;color:var(--mute);white-space:nowrap}
+.fl .spec{display:flex;gap:12px;margin-top:6px;font-size:13px;color:var(--body)}
+.fl .spec span{display:inline-flex;align-items:center;gap:4px}.fl .spec i{font-size:16px;color:var(--amber-ink)}
+.kpi2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px;max-width:460px}
+.kpi2 div{background:var(--card);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);padding:14px;display:flex;flex-direction:column;gap:2px}
+.kpi2 i{font-size:20px;color:var(--amber-ink);margin-bottom:4px}
+.kpi2 b{font:700 22px "Plus Jakarta Sans",sans-serif;color:var(--ink);line-height:1.1}
+.kpi2 span{font-size:13px;color:var(--body)}
+.ft{display:block!important}
+.ft-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:22px;border-bottom:1px solid #24425c}
+.ft-act{display:flex;gap:10px}
+.ft-act a{width:44px;height:44px;border-radius:50%;display:grid!important;place-items:center;background:rgba(255,255,255,.08);color:#fff;font-size:20px;padding:0!important;transition:background .2s}
+.ft-act a:hover{background:var(--amber);color:#1b1405}
+.ft-links{display:flex;flex-wrap:wrap;gap:4px 22px;padding:18px 0}
+.ft-links a{display:inline-flex!important;align-items:center;min-height:40px;padding:0!important;font-size:14.5px}
+footer{padding-top:40px}
+footer .legal{margin-top:0;padding-top:16px;border-top:1px solid #24425c}
+@media(max-width:600px){
+ footer{padding:28px 16px 100px}
+ .ft-links{gap:0 18px;padding:12px 0}
+ .kpi2{gap:8px}.kpi2 div{padding:12px}.kpi2 b{font-size:19px}
+ .fl .spec{gap:10px}
+}
 </style>
 </head>
 <body data-mode="corp">
@@ -682,7 +707,7 @@ details summary{min-height:44px;align-items:center}
   <div class="hx-media"><img src="img/hero-sedan.jpg" alt="Black chauffeur-driven sedan waiting under warm evening lights"></div>
   <div class="wrap hx-copy">
     <h1>Choose your chauffeur&#8209;driven cab</h1>
-    <p class="lead">Chauffeur-driven cab hire in India for personal trips and corporate travel. Comfortable, reliable and professional service across cities.</p>
+    <p class="lead">Verified chauffeurs, fixed fares, 123+ cities. For personal trips and corporate travel.</p>
   </div>
   <div class="wrap hx-bk">
     <form class="bk" id="bk" novalidate>
@@ -709,7 +734,7 @@ details summary{min-height:44px;align-items:center}
 </header>
 
 <section class="logos" aria-label="Clients"><div class="wrap">
-  <p>Trusted by travel and admin teams at <span class="note">(placeholder logos)</span></p>
+  <p class="lg-lbl">Trusted by</p>
   <div class="mq"><div class="track"><span class="lg" style="letter-spacing:.18em;font-weight:700;font-size:15px;text-transform:uppercase">Northvale</span>
   <span class="lg" style="font-family:Georgia,serif;font-weight:700;letter-spacing:0">Meridian Pharma</span>
   <span class="lg" style="font-style:italic;font-weight:800">Apex Infra</span>
@@ -720,18 +745,18 @@ details summary{min-height:44px;align-items:center}
 
 
 <section class="band fleet" id="fleet"><div class="wrap">
-  <div class="head rv"><div><div class="eyebrow">Our fleet</div><h2>Explore the fleet</h2><p class="lead" style="margin-top:12px;max-width:none">A range of well-maintained, chauffeur-driven vehicles for every kind of trip — personal or corporate.</p></div></div>
+  <div class="head rv"><div><div class="eyebrow">Our fleet</div><h2>Explore the fleet</h2></div></div>
   <div class="fl-grid">
-    <a class="fl rv" href="#top"><div class="fl-img"><img src="img/fleet-sedan.jpg" alt="Black sedan"></div><b>Sedan</b><span>Up to 4 passengers</span></a>
-    <a class="fl rv" href="#top"><div class="fl-img"><img src="img/fleet-suv.jpg" alt="Black SUV"></div><b>SUV</b><span>Up to 6 passengers</span></a>
-    <a class="fl rv" href="#top"><div class="fl-img"><img src="img/fleet-mpv.jpg" alt="Silver MPV"></div><b>MPV</b><span>Up to 7 passengers</span></a>
+    <a class="fl rv" href="#top"><div class="fl-img"><img src="img/fleet-sedan.jpg" alt="Black sedan"></div><b>Sedan</b><span class="spec"><span><i class="ph ph-users"></i>4</span><span><i class="ph ph-snowflake"></i>AC</span><span><i class="ph ph-seal-check"></i>Verified</span></span></a>
+    <a class="fl rv" href="#top"><div class="fl-img"><img src="img/fleet-suv.jpg" alt="Black SUV"></div><b>SUV</b><span class="spec"><span><i class="ph ph-users"></i>6</span><span><i class="ph ph-snowflake"></i>AC</span><span><i class="ph ph-seal-check"></i>Verified</span></span></a>
+    <a class="fl rv" href="#top"><div class="fl-img"><img src="img/fleet-mpv.jpg" alt="Silver MPV"></div><b>MPV</b><span class="spec"><span><i class="ph ph-users"></i>7</span><span><i class="ph ph-snowflake"></i>AC</span><span><i class="ph ph-seal-check"></i>Verified</span></span></a>
   </div>
 </div></section>
 
 <section class="band" id="business"><div class="wrap">
   <div class="head rv">
     <div><div class="eyebrow">Corporate car rental</div><h2>One partner for every trip</h2></div>
-    <a class="btn b-sec" href="#inquiry">Talk to our corporate team <i class="ph ph-arrow-right"></i></a>
+    <a class="btn b-sec" href="#inquiry">Corporate team <i class="ph ph-arrow-right"></i></a>
   </div>
   <div class="grid4">
     <a class="card sol rv" href="#inquiry"><img src="img/exec-work.jpg" alt="Executive working on a tablet in the back seat"><div><h3>Executive chauffeur <i class="ph ph-arrow-up-right"></i></h3><p class="tags"><span>Leadership</span><span>Clients</span><span>Board days</span></p></div></a>
@@ -747,12 +772,11 @@ details summary{min-height:44px;align-items:center}
     <h2>Every trip accounted for</h2>
     <div class="stats">
       <div><b data-to="123" data-suf="+">123+</b><span>cities</span></div>
-      <div><b data-to="98.6" data-dec="1" data-suf="%">98.6%</b><span>on time*</span></div>
-      <div><b data-to="2500" data-suf="+">2,500+</b><span>verified drivers*</span></div>
-      <div><b data-to="350" data-suf="+">350+</b><span>corporate accounts*</span></div>
+      <div><b data-to="98.6" data-dec="1" data-suf="%">98.6%</b><span>on time</span></div>
+      <div><b data-to="2500" data-suf="+">2,500+</b><span>verified drivers</span></div>
+      <div><b data-to="350" data-suf="+">350+</b><span>corporate accounts</span></div>
     </div>
     <div class="chips dkchips"><span class="chip2"><i class="ph ph-user-circle-check"></i>Account manager</span><span class="chip2"><i class="ph ph-navigation-arrow"></i>Live tracking + SOS</span><span class="chip2"><i class="ph ph-file-text"></i>One GST invoice</span><span class="chip2"><i class="ph ph-chart-bar"></i>Cost-centre reports</span></div>
-    <p class="note fn">*Placeholder figures</p>
   </div>
   <div class="report rv r" aria-label="Sample corporate account report">
     <header><div><b style="font:700 17px 'Plus Jakarta Sans',sans-serif">November report</b><br><small>Sample account · Mumbai + Pune</small></div><span class="tag">On track</span></header>
@@ -773,12 +797,7 @@ details summary{min-height:44px;align-items:center}
     <div class="eyebrow">For companies</div>
     <h2>Get a corporate proposal</h2>
     <div class="chips"><span class="chip2"><i class="ph ph-users-three"></i>Employee commute</span><span class="chip2"><i class="ph ph-briefcase"></i>Executive chauffeurs</span><span class="chip2"><i class="ph ph-airplane-tilt"></i>Airport transfers</span><span class="chip2"><i class="ph ph-calendar-check"></i>Events</span></div>
-    <ol class="mini-steps"><li><b>1</b>Share cities and volumes</li><li><b>2</b>Costed proposal in 1 day</li><li><b>3</b>Account live in 48 hours</li></ol>
-    <div class="trust">
-      <span><i class="ph-fill ph-shield-check"></i> Police-verified drivers</span>
-      <span><i class="ph-fill ph-star"></i> 4.8 rating</span>
-      <span><i class="ph-fill ph-receipt"></i> GST invoices</span>
-    </div>
+    <div class="kpi2"><div><i class="ph ph-clock"></i><b>1 day</b><span>proposal</span></div><div><i class="ph ph-lightning"></i><b>48 h</b><span>go-live</span></div><div><i class="ph ph-receipt"></i><b>1</b><span>GST invoice</span></div></div>
   </div>
   <div class="card req ci-form rv r">
       <form data-form>
@@ -795,7 +814,7 @@ details summary{min-height:44px;align-items:center}
           <label class="field"><i class="ph ph-map-pin pin"></i><select aria-label="City"><option>Mumbai</option><option>Delhi NCR</option><option>Bengaluru</option><option>Pune</option><option>Chennai</option><option>Hyderabad</option><option>Other city</option></select></label>
         </div>
         <button class="btn b-pri" type="submit">Get a corporate proposal <i class="ph ph-arrow-right"></i></button>
-        <p class="note" style="margin-top:10px;text-align:center">An account manager replies within 2 business hours</p>
+        
       </form>
       <div class="done"><i class="ph-fill ph-check-circle"></i><h3 style="margin:8px 0 6px">Request received</h3><p class="muted">Concept demo: in the live site this goes to the sales desk and CRM.</p></div>
     </div>
@@ -808,7 +827,6 @@ details summary{min-height:44px;align-items:center}
     <span class="badge"><i class="ph ph-identification-badge"></i>MSME registered</span>
     <span class="badge"><i class="ph ph-receipt"></i>GST compliant</span>
     <span class="badge"><i class="ph ph-shield-check"></i>100% verified drivers</span>
-    <span class="note">Placeholder certifications</span>
   </div>
   <div class="story">
     <img class="rv l" src="img/team-group.jpg" alt="Operations team standing together in the office">
@@ -821,15 +839,14 @@ details summary{min-height:44px;align-items:center}
         <li><b>2020</b><p>Delhi NCR, Bengaluru, Chennai + 24/7 desk</p></li>
         <li><b>2026</b><p>123+ cities, app booking</p></li>
       </ul></div>
-      <p class="note">Sample milestones</p>
     </div>
   </div>
 </div></section>
 
 <section class="band people" style="padding-top:0"><div class="wrap">
-  <div class="head rv"><div><div class="eyebrow">The people behind your trips</div><h2>Meet the team</h2></div><span class="note">Placeholder team</span></div>
+  <div class="head rv"><div><div class="eyebrow">The people behind your trips</div><h2>Meet the team</h2></div></div>
   <div class="team">
-    <button class="video rv" aria-label="Play video: a day at the TravelOCar travel desk"><img src="img/ops-meeting.jpg" alt=""><div class="ov"><span class="play"><i class="ph-fill ph-play"></i></span><div><h3>A day at our 24/7 travel desk</h3><p style="color:#d2dbe4;font-size:14px;margin-top:6px">2 min video · placeholder</p></div></div></button>
+    <button class="video rv" aria-label="Play video: a day at the TravelOCar travel desk"><img src="img/ops-meeting.jpg" alt=""><div class="ov"><span class="play"><i class="ph-fill ph-play"></i></span><div><h3>A day at our 24/7 travel desk</h3><p style="color:#d2dbe4;font-size:14px;margin-top:6px"><i class="ph ph-play-circle"></i> 2 min</p></div></div></button>
     <div class="person rv"><img src="img/p2.jpg" alt="Portrait of the founder"><b>Arvind Mehta</b><span>Founder and CEO</span></div>
     <div class="person rv"><img src="img/p1.jpg" alt="Portrait of the head of corporate accounts"><b>Neha Kapoor</b><span>Head of corporate accounts</span></div>
     <div class="person rv"><img src="img/p3.jpg" alt="Portrait of the operations head"><b>Rohan Desai</b><span>Head of operations</span></div>
@@ -840,8 +857,7 @@ details summary{min-height:44px;align-items:center}
 <section class="band tst" style="background:var(--soft)"><div class="wrap tst-grid">
   <div class="score rv">
     <b class="big">4.8</b><div class="stars"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
-    <span>Average rating from corporate clients</span>
-    <span class="note">Sample testimonials</span>
+    <span>average rating</span>
   </div>
   <div class="quotes">
     <figure class="card q rv" style="margin:0"><p>“600 employees a day. Zero missed pickups.”</p><figcaption class="who"><img src="img/a2.jpg" alt=""><div><b>Admin head</b><span>IT services, Pune</span></div></figcaption></figure>
@@ -874,7 +890,6 @@ details summary{min-height:44px;align-items:center}
     <details><summary>Do you give GST invoices and monthly billing?</summary><p>Yes: one consolidated GST invoice per billing entity, with trip-level detail.</p></details>
     <details><summary>How are drivers verified?</summary><p>Police, licence and background checks, plus safety training.</p></details>
     <details><summary>Can I book one-way outstation?</summary><p>Yes. Pick Outstation in the booking bar for a fixed quote.</p></details>
-    <details><summary>What if my flight is delayed?</summary><p>Pickups are flight-tracked; your driver waits at no extra cost.</p></details>
   </div>
 </div></section>
 
@@ -890,12 +905,11 @@ details summary{min-height:44px;align-items:center}
   </div>
 </section>
 
-<footer><div class="wrap">
-  <div><img class="logo" src="img/logo-white.png" alt="TravelOCar" style="height:32px;margin-bottom:16px"><p style="max-width:34ch">Corporate car rental, employee transport and cab booking across 123+ cities in India.</p><p style="margin-top:14px">+91 75061 26704<br>Inquiry@amsons.co.in</p></div>
-  <div><h4>For business</h4><a href="#business">Corporate car rental</a><a href="#business">Employee transport</a><a href="#business">Executive chauffeur</a><a href="#business">Events and offsites</a></div>
-  <div><h4>Ride with us</h4><a href="#book">Airport transfers</a><a href="#book">Outstation cabs</a><a href="#book">Local hourly rental</a><a href="https://app.travelocar.com/driver/">Attach your car</a></div>
-  <div><h4>Company</h4><a href="#about">About us</a><a href="#about">Certifications</a><a href="#faq">Help centre</a><a href="#top">Blog</a></div>
-  <div class="legal"><span>© 2026 TravelOCar. Redesign concept, not the live site.</span><span>Placeholder imagery sourced from Pinterest for presentation only</span></div>
+<footer><div class="wrap ft">
+  <div class="ft-top"><img class="logo" src="img/logo-white.png" alt="TravelOCar" style="height:30px">
+    <div class="ft-act"><a href="#top" aria-label="Call +91 75061 26704"><i class="ph ph-phone"></i></a><a href="#top" aria-label="WhatsApp"><i class="ph ph-whatsapp-logo"></i></a><a href="#top" aria-label="Email Inquiry@amsons.co.in"><i class="ph ph-envelope-simple"></i></a></div></div>
+  <nav class="ft-links" aria-label="Footer"><a href="#business">Corporate</a><a href="#business">Employee transport</a><a href="#book">Airport</a><a href="#book">Outstation</a><a href="https://app.travelocar.com/driver/">Attach your car</a><a href="#about">About</a><a href="#faq">Help</a><a href="https://www.travelocar.com/blog">Blog</a></nav>
+  <div class="legal"><span>© 2026 TravelOCar · +91 75061 26704 · Inquiry@amsons.co.in</span><span>Concept only: client logos, figures, certifications, team, testimonials and photos are placeholders.</span></div>
 </div></footer>
 
 <nav class="appbar" aria-label="Main tabs">
