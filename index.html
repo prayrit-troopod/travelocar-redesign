@@ -682,6 +682,21 @@ footer .legal{margin-top:0;padding-top:16px;border-top:1px solid #24425c}
  .kpi2{gap:8px}.kpi2 div{padding:12px}.kpi2 b{font-size:19px}
  .fl .spec{gap:10px}
 }
+
+/* ---------- polish pass ---------- */
+summary::after{content:none!important}
+summary{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq-i{font-size:18px;color:var(--body);flex:none;transition:transform .25s var(--ease),color .2s}
+details[open] .faq-i{transform:rotate(45deg);color:var(--amber-ink)}
+.hx .lead,.lead{text-wrap:pretty}
+.hx .lead{max-width:36ch}
+.stepper .n{color:var(--amber-ink)}.stepper .n i{font-size:21px}
+/* swipe rows: fade the right edge while there is more to scroll */
+.swipe-more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
+@media(max-width:600px){
+ .ci-form .row2:has(select){grid-template-columns:1fr}
+ .tl-tip.done{opacity:0!important}
+}
 </style>
 </head>
 <body data-mode="corp">
@@ -875,7 +890,7 @@ footer .legal{margin-top:0;padding-top:16px;border-top:1px solid #24425c}
       <li><span class="n"><i class="ph ph-car-profile"></i></span><b>Choose car</b><small>Fixed quote upfront</small></li>
       <li><span class="n"><i class="ph ph-whatsapp-logo"></i></span><b>Track on WhatsApp</b><small>Driver, live location, invoice</small></li>
     </ol>
-    <div class="btns" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn b-pri" href="#top">Book a ride now</a><a class="btn b-sec" href="#top"><i class="ph ph-whatsapp-logo"></i> Book on WhatsApp</a></div>
+    <div class="btns" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn b-pri" href="#top">Book a ride now</a><a class="btn b-sec" href="#top"><i class="ph ph-whatsapp-logo"></i> WhatsApp</a></div>
     <div class="cities" aria-label="Popular cities"><a href="#top">Mumbai</a><a href="#top">Delhi NCR</a><a href="#top">Bengaluru</a><a href="#top">Pune</a><a href="#top">Chennai</a><a href="#top">Hyderabad</a><a href="#top">Goa</a><a href="#top">Jaipur</a><a href="#top">+115 more</a></div>
   </div>
   <div class="phone rv s" aria-label="Phone booking preview">
@@ -886,10 +901,10 @@ footer .legal{margin-top:0;padding-top:16px;border-top:1px solid #24425c}
 <section class="band" id="faq" style="padding-top:0"><div class="wrap faq2">
   <div><div class="eyebrow">Questions</div><h2>FAQs</h2></div>
   <div>
-    <details><summary>How fast can a corporate account go live?</summary><p>Within 48 hours of signing.</p></details>
-    <details><summary>Do you give GST invoices and monthly billing?</summary><p>Yes: one consolidated GST invoice per billing entity, with trip-level detail.</p></details>
-    <details><summary>How are drivers verified?</summary><p>Police, licence and background checks, plus safety training.</p></details>
-    <details><summary>Can I book one-way outstation?</summary><p>Yes. Pick Outstation in the booking bar for a fixed quote.</p></details>
+    <details><summary><span>How fast can a corporate account go live?</span><i class="ph ph-plus faq-i" aria-hidden="true"></i></summary><p>Within 48 hours of signing.</p></details>
+    <details><summary><span>Do you give GST invoices and monthly billing?</span><i class="ph ph-plus faq-i" aria-hidden="true"></i></summary><p>Yes: one consolidated GST invoice per billing entity, with trip-level detail.</p></details>
+    <details><summary><span>How are drivers verified?</span><i class="ph ph-plus faq-i" aria-hidden="true"></i></summary><p>Police, licence and background checks, plus safety training.</p></details>
+    <details><summary><span>Can I book one-way outstation?</span><i class="ph ph-plus faq-i" aria-hidden="true"></i></summary><p>Yes. Pick Outstation in the booking bar for a fixed quote.</p></details>
   </div>
 </div></section>
 
@@ -972,7 +987,7 @@ const tlw=document.querySelector('.tlw'),tlItems=tlw?[...tlw.querySelectorAll('l
 let tlCur=0,tlTgt=0,tlRun=false,tlH=0;
 const tlPaint=p=>{tlw.style.setProperty('--p',p.toFixed(4));let last=-1;
  tlItems.forEach((li,k)=>{const on=reduce||p*tlH>=li.offsetTop+8;li.classList.toggle('on',on);if(on)last=k});
- tlItems.forEach((li,k)=>li.classList.toggle('now',k===last));tip.classList.toggle('done',p>=.995)};
+ tlItems.forEach((li,k)=>li.classList.toggle('now',k===last));tip.classList.toggle('done',p>=.96)};
 const tlLoop=()=>{const d=tlTgt-tlCur;tlCur=Math.abs(d)<.0008?tlTgt:tlCur+d*.12;tlPaint(tlCur);if(tlCur!==tlTgt)requestAnimationFrame(tlLoop);else tlRun=false};
 const tlUpdate=()=>{if(!tlw)return;const r=tlw.getBoundingClientRect();tlH=r.height;tlw.style.setProperty('--h',tlH+'px');
  tlTgt=Math.max(0,Math.min(1,(innerHeight*0.62-r.top)/tlH));
@@ -1068,6 +1083,12 @@ const host=document.querySelector('.dp-host');if(host){
  document.addEventListener('pointerdown',e=>{if(!host.contains(e.target))close(false)});
  host.addEventListener('focusout',e=>{if(e.relatedTarget&&!host.contains(e.relatedTarget))close(false)});
 }}
+
+{// hint that horizontal rows scroll: fade the right edge until the end is reached
+const rows=[...document.querySelectorAll('.chips,.badges,.cities,.fl-grid,.grid4,.team,.quotes,.bk-tabs')];
+const upd=el=>el.classList.toggle('swipe-more',el.scrollWidth-el.clientWidth>4&&el.scrollLeft+el.clientWidth<el.scrollWidth-4);
+rows.forEach(el=>{upd(el);el.addEventListener('scroll',()=>upd(el),{passive:true})});
+addEventListener('resize',()=>rows.forEach(upd));addEventListener('load',()=>rows.forEach(upd));}
 </script>
 </body>
 </html>
